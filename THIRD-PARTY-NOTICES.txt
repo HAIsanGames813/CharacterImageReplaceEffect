@@ -1,0 +1,17 @@
+THIRD-PARTY NOTICES
+
+CompositeImageEffect source adaptation
+Copyright (c) 2026 左コントローラー
+License: MIT
+The adapted source and full license text are in license/CompositeImageEffect.txt.
+Original: https://github.com/leftcontroller0518/CompositeImageEffect
+
+Lib.Harmony
+Version: 3.0.0-rc.8
+License: MIT
+Harmony is merged into the plugin assembly for Release builds. The full license text is in license/Harmony.txt.
+Package: https://www.nuget.org/packages/Lib.Harmony/3.0.0-rc.8
+
+SimpleKerningEffect was consulted for the Harmony text-splitting and text-indexing approach.
+Its source is CC0 1.0; no source files are copied from that project.
+Original: https://github.com/tetra-te/SimpleKerningEffect

@@ -1,0 +1,7 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="MergeHarmonyIntoPlugin" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(IsCrossTargetingBuild)' != 'true'">
+    <ILRepack InputAssemblies="$(TargetPath);$(TargetDir)0Harmony.dll" LibraryPath="$(YMM4DirPath)" TargetKind="Dll" Internalize="true" OutputFile="$(TargetDir)$(AssemblyName).merged.dll" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).merged.dll" DestinationFiles="$(TargetPath)" OverwriteReadOnlyFiles="true" />
+    <Delete Files="$(TargetDir)$(AssemblyName).merged.dll;$(TargetDir)0Harmony.dll" />
+  </Target>
+</Project>
