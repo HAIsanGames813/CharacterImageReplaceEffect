@@ -1,3 +1,5 @@
+<img width="1920" height="1080" alt="文字を画像に置換" src="https://github.com/user-attachments/assets/c9cf78e4-2eaf-47d4-875d-e40a749c9d70" />
+
 # 文字を画像に置換
 ### 制作者:HAIsan
 
