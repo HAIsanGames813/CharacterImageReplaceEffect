@@ -36,46 +36,46 @@ public sealed class CharacterImageReplace : VideoEffectBase, IFileItem
     public string? ImagePath { get => imagePath; set => Set(ref imagePath, value); }
     string? imagePath;
 
-    [Display(Name="拡大率", GroupName="配置")]
+    [Display(Name="拡大率", GroupName="配置", Order=3)]
     [AnimationSlider("F1", "%", 0, 100)]
     public Animation ImageScale { get; } = new(100, 0, 1000);
 
-    [Display(Name="オフセット X", GroupName="配置")]
+    [Display(Name="オフセット X", GroupName="配置", Order=0)]
     [AnimationSlider("F1", "px", -500, 500)]
     public Animation OffsetX { get; } = new(0, -10000, 10000);
 
-    [Display(Name="オフセット Y", GroupName="配置")]
+    [Display(Name="オフセット Y", GroupName="配置", Order=1)]
     [AnimationSlider("F1", "px", -500, 500)]
     public Animation OffsetY { get; } = new(0, -10000, 10000);
 
-    [Display(Name="中心位置 X", GroupName="配置", Description="文字揃え位置を基準に画像の中心位置をX方向へ移動します。回転時は移動後の中心を軸にします。")]
+    [Display(Name="中心位置 X", GroupName="配置", Description="文字揃え位置を基準に画像の中心位置をX方向へ移動します。回転時は移動後の中心を軸にします。", Order=5)]
     [AnimationSlider("F1", "px", -500, 500)]
     public Animation CenterX { get; } = new(0, -10000, 10000);
 
-    [Display(Name="中心位置 Y", GroupName="配置", Description="文字揃え位置を基準に画像の中心位置をY方向へ移動します。回転時は移動後の中心を軸にします。")]
+    [Display(Name="中心位置 Y", GroupName="配置", Description="文字揃え位置を基準に画像の中心位置をY方向へ移動します。回転時は移動後の中心を軸にします。", Order=6)]
     [AnimationSlider("F1", "px", -500, 500)]
     public Animation CenterY { get; } = new(0, -10000, 10000);
 
-    [Display(Name="回転", GroupName="配置")]
+    [Display(Name="回転角", GroupName="配置", Order=4)]
     [AnimationSlider("F1", "°", -360, 360)]
     public Animation Rotation { get; } = new(0, -360, 360);
 
-    [Display(Name="不透明度", GroupName="配置")]
+    [Display(Name="不透明度", GroupName="配置", Order=2)]
     [AnimationSlider("F1", "%", 0, 100)]
     public Animation Opacity { get; } = new(100, 0, 100);
 
-    [Display(Name="自動文字調整", GroupName="配置", Description="自動で文字の位置を画像に重ならないように調整します。")]
+    [Display(Name="自動文字調整", GroupName="配置", Description="自動で文字の位置を画像に重ならないように調整します。", Order=7)]
     [ToggleSlider]
     public bool ShiftFollowingCharacters { get => shiftFollowingCharacters; set => Set(ref shiftFollowingCharacters, value); }
     bool shiftFollowingCharacters = true;
 
-    [Display(Name="拡大率を反映", GroupName="配置", Description="自動文字調整の範囲計算に拡大率を反映します。")]
+    [Display(Name="拡大率を反映", GroupName="配置", Description="自動文字調整の範囲計算に拡大率を反映します。", Order=8)]
     [ShowPropertyEditorWhen(nameof(ShiftFollowingCharacters), true)]
     [ToggleSlider]
     public bool ReflectScaleInAutoAdjust { get => reflectScaleInAutoAdjust; set => Set(ref reflectScaleInAutoAdjust, value); }
     bool reflectScaleInAutoAdjust = true;
 
-    [Display(Name="回転を反映", GroupName="配置", Description="自動文字調整の範囲計算に回転を反映します。")]
+    [Display(Name="回転を反映", GroupName="配置", Description="自動文字調整の範囲計算に回転を反映します。", Order=9)]
     [ShowPropertyEditorWhen(nameof(ShiftFollowingCharacters), true)]
     [ToggleSlider]
     public bool ReflectRotationInAutoAdjust { get => reflectRotationInAutoAdjust; set => Set(ref reflectRotationInAutoAdjust, value); }

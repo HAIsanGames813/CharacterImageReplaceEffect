@@ -29,7 +29,7 @@
     <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\LICENSE.txt;$(MSBuildProjectDirectory)\license\Harmony.txt;$(MSBuildProjectDirectory)\license\CompositeImageEffect.txt;$(MSBuildProjectDirectory)\THIRD-PARTY-NOTICES.txt"
           DestinationFiles="$(PluginPackageDir)\CharacterImageReplaceEffect.dll;$(PluginPackageDir)\LICENSE.txt;$(PluginPackageDir)\license\Harmony.txt;$(PluginPackageDir)\license\CompositeImageEffect.txt;$(PluginPackageDir)\THIRD-PARTY-NOTICES.txt"
           SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\README.md" DestinationFiles="$(PluginPackageDir)\Readme.txt" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\README.md" DestinationFiles="$(PluginPackageDir)\Readme.txt" SkipUnchangedFiles="true" Condition="Exists('$(MSBuildProjectDirectory)\README.md')" />
     <Delete Files="$(PluginPackageDir)\0Harmony.dll;$(PluginPackageDir)\Harmony-LICENSE.txt;$(PluginPackageDir)\LICENSE.CompositeImageEffect.txt" />
   </Target>
 </Project>
